@@ -1,0 +1,23 @@
+# Detector node configuration.
+#
+# Set model_path to your ONNX or TFLite model file.
+# Models are NOT included in git — download or train separately.
+
+/**:
+  ros__parameters:
+    # --- Model ---
+    model_path: ""                   # MUST SET — path to .onnx or .tflite file
+    model_type: "onnx"               # "onnx" or "tflite"
+    confidence_threshold: 0.5
+    input_width: 640                 # model input resolution
+    input_height: 640
+
+    # --- Class labels ---
+    # Text file with one class name per line. Optional.
+    class_names_file: ""
+
+    # --- Performance ---
+    inference_rate_hz: 10.0          # skip frames if camera is faster
+
+    # --- Debug ---
+    publish_overlay: false           # publish annotated image (CPU cost)
